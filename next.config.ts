@@ -29,6 +29,9 @@ const nextConfig: NextConfig = {
         pathname: '/api/media/file/**',
       },
       {
+        pathname: '/assets/**',
+      },
+      {
         pathname: '/logo-kaming.png',
       },
     ],
