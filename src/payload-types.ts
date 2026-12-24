@@ -69,8 +69,8 @@ export interface Config {
   collections: {
     users: User;
     media: Media;
-    pages: Page;
-    blogs: Blog;
+    activities: Activity;
+    documentation: Documentation;
     'navbar-liquid': NavbarLiquid;
     'footer-global': FooterGlobal;
     'payload-kv': PayloadKv;
@@ -82,8 +82,8 @@ export interface Config {
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
-    pages: PagesSelect<false> | PagesSelect<true>;
-    blogs: BlogsSelect<false> | BlogsSelect<true>;
+    activities: ActivitiesSelect<false> | ActivitiesSelect<true>;
+    documentation: DocumentationSelect<false> | DocumentationSelect<true>;
     'navbar-liquid': NavbarLiquidSelect<false> | NavbarLiquidSelect<true>;
     'footer-global': FooterGlobalSelect<false> | FooterGlobalSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -97,9 +97,15 @@ export interface Config {
   fallbackLocale: null;
   globals: {
     settings: Setting;
+    'home-page': HomePage;
+    'about-page': AboutPage;
+    'site-footer': SiteFooter;
   };
   globalsSelect: {
     settings: SettingsSelect<false> | SettingsSelect<true>;
+    'home-page': HomePageSelect<false> | HomePageSelect<true>;
+    'about-page': AboutPageSelect<false> | AboutPageSelect<true>;
+    'site-footer': SiteFooterSelect<false> | SiteFooterSelect<true>;
   };
   locale: null;
   widgets: {
@@ -176,152 +182,48 @@ export interface Media {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "pages".
+ * via the `definition` "activities".
  */
-export interface Page {
+export interface Activity {
   id: string;
   title: string;
-  slug: string;
-  layout?:
-    | (
-        | {
-            title: string;
-            subtitle?: string | null;
-            description: string;
-            ctaText: string;
-            ctaLink: string;
-            image?: (string | null) | Media;
-            features?:
-              | {
-                  title: string;
-                  value: string;
-                  id?: string | null;
-                }[]
-              | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'heroUtama';
-          }
-        | {
-            title: string;
-            subtitle?: string | null;
-            description: string;
-            ctaText?: string | null;
-            ctaLink?: string | null;
-            image?: (string | null) | Media;
-            alignment?: ('left' | 'right') | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'heroSekunder';
-          }
-        | {
-            title: string;
-            description: string;
-            ctaText?: string | null;
-            ctaLink?: string | null;
-            /**
-             * Masukkan emoji atau nama icon untuk representasi visual (contoh: 🚚, 🛡️, ⚙️)
-             */
-            icon?: string | null;
-            style?: ('default' | 'highlight' | 'minimal') | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'bannerLayanan';
-          }
-        | {
-            content?: {
-              root: {
-                type: string;
-                children: {
-                  type: any;
-                  version: number;
-                  [k: string]: unknown;
-                }[];
-                direction: ('ltr' | 'rtl') | null;
-                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-                indent: number;
-                version: number;
-              };
-              [k: string]: unknown;
-            } | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'richContent';
-          }
-        | {
-            title: string;
-            subtitle?: string | null;
-            faqs?:
-              | {
-                  question: string;
-                  answer: string;
-                  id?: string | null;
-                }[]
-              | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'faqAccordion';
-          }
-        | {
-            title: string;
-            subtitle?: string | null;
-            features?:
-              | {
-                  icon?: string | null;
-                  title: string;
-                  description: string;
-                  id?: string | null;
-                }[]
-              | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'featuresGrid';
-          }
-        | {
-            title: string;
-            subtitle?: string | null;
-            limit?: number | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'recentBlogs';
-          }
-      )[]
-    | null;
+  /**
+   * Isi bebas, contoh: Edukasi, Lingkungan, Budaya, Digital, Kesehatan
+   */
+  category: string;
+  narrativeHook?: string | null;
+  status: 'upcoming' | 'completed';
+  /**
+   * Contoh: "Juli 2027" atau "14 Juli 2027"
+   */
+  date: string;
+  location: string;
+  targetAudience: string;
+  shortDescription: string;
+  fullDescription: string;
+  photo?: (string | null) | Media;
+  isFeaturedOnHome?: boolean | null;
+  isClimax?: boolean | null;
+  order?: number | null;
   updatedAt: string;
   createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "blogs".
+ * via the `definition` "documentation".
  */
-export interface Blog {
+export interface Documentation {
   id: string;
-  title: string;
-  slug: string;
-  excerpt: string;
-  featuredImage: string | Media;
+  photo?: (string | null) | Media;
+  caption: string;
+  activity?: (string | null) | Activity;
   /**
-   * Pilih beberapa foto tambahan untuk ditampilkan di bagian galeri artikel.
+   * Contoh: "Juli 2027" atau "16 Juli 2027"
    */
-  gallery?: (string | Media)[] | null;
-  content: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  };
-  publishedAt: string;
-  category?: string | null;
-  author?: (string | null) | User;
+  takenDate: string;
+  displayStyle: 'portrait' | 'landscape' | 'square' | 'wide';
+  isFeaturedOnHome?: boolean | null;
+  order?: number | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -394,12 +296,12 @@ export interface PayloadLockedDocument {
         value: string | Media;
       } | null)
     | ({
-        relationTo: 'pages';
-        value: string | Page;
+        relationTo: 'activities';
+        value: string | Activity;
       } | null)
     | ({
-        relationTo: 'blogs';
-        value: string | Blog;
+        relationTo: 'documentation';
+        value: string | Documentation;
       } | null)
     | ({
         relationTo: 'navbar-liquid';
@@ -494,123 +396,37 @@ export interface MediaSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "pages_select".
+ * via the `definition` "activities_select".
  */
-export interface PagesSelect<T extends boolean = true> {
+export interface ActivitiesSelect<T extends boolean = true> {
   title?: T;
-  slug?: T;
-  layout?:
-    | T
-    | {
-        heroUtama?:
-          | T
-          | {
-              title?: T;
-              subtitle?: T;
-              description?: T;
-              ctaText?: T;
-              ctaLink?: T;
-              image?: T;
-              features?:
-                | T
-                | {
-                    title?: T;
-                    value?: T;
-                    id?: T;
-                  };
-              id?: T;
-              blockName?: T;
-            };
-        heroSekunder?:
-          | T
-          | {
-              title?: T;
-              subtitle?: T;
-              description?: T;
-              ctaText?: T;
-              ctaLink?: T;
-              image?: T;
-              alignment?: T;
-              id?: T;
-              blockName?: T;
-            };
-        bannerLayanan?:
-          | T
-          | {
-              title?: T;
-              description?: T;
-              ctaText?: T;
-              ctaLink?: T;
-              icon?: T;
-              style?: T;
-              id?: T;
-              blockName?: T;
-            };
-        richContent?:
-          | T
-          | {
-              content?: T;
-              id?: T;
-              blockName?: T;
-            };
-        faqAccordion?:
-          | T
-          | {
-              title?: T;
-              subtitle?: T;
-              faqs?:
-                | T
-                | {
-                    question?: T;
-                    answer?: T;
-                    id?: T;
-                  };
-              id?: T;
-              blockName?: T;
-            };
-        featuresGrid?:
-          | T
-          | {
-              title?: T;
-              subtitle?: T;
-              features?:
-                | T
-                | {
-                    icon?: T;
-                    title?: T;
-                    description?: T;
-                    id?: T;
-                  };
-              id?: T;
-              blockName?: T;
-            };
-        recentBlogs?:
-          | T
-          | {
-              title?: T;
-              subtitle?: T;
-              limit?: T;
-              id?: T;
-              blockName?: T;
-            };
-      };
+  category?: T;
+  narrativeHook?: T;
+  status?: T;
+  date?: T;
+  location?: T;
+  targetAudience?: T;
+  shortDescription?: T;
+  fullDescription?: T;
+  photo?: T;
+  isFeaturedOnHome?: T;
+  isClimax?: T;
+  order?: T;
   updatedAt?: T;
   createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "blogs_select".
+ * via the `definition` "documentation_select".
  */
-export interface BlogsSelect<T extends boolean = true> {
-  title?: T;
-  slug?: T;
-  excerpt?: T;
-  featuredImage?: T;
-  gallery?: T;
-  content?: T;
-  publishedAt?: T;
-  category?: T;
-  author?: T;
+export interface DocumentationSelect<T extends boolean = true> {
+  photo?: T;
+  caption?: T;
+  activity?: T;
+  takenDate?: T;
+  displayStyle?: T;
+  isFeaturedOnHome?: T;
+  order?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -701,11 +517,257 @@ export interface Setting {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home-page".
+ */
+export interface HomePage {
+  id: string;
+  hero?: {
+    eyebrow?: string | null;
+    narrativeLead?: string | null;
+    scrollCueLabel?: string | null;
+    heroPhotos?:
+      | {
+          image?: (string | null) | Media;
+          caption: string;
+          alt: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  bridge?: {
+    eyebrow?: string | null;
+    headline?: string | null;
+    storyParagraphs?:
+      | {
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+    photos?:
+      | {
+          image?: (string | null) | Media;
+          caption: string;
+          alt: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  journeyIntro?: {
+    eyebrow?: string | null;
+    headline?: string | null;
+    climaxEyebrow?: string | null;
+    ctaLabel?: string | null;
+    ctaHref?: string | null;
+  };
+  taglineQuote?: {
+    eyebrow?: string | null;
+    quote?: string | null;
+    reflectionNote?: string | null;
+  };
+  nextChapter?: {
+    chapterLabel?: string | null;
+    title?: string | null;
+    description?: string | null;
+    ctaLabel?: string | null;
+    href?: string | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about-page".
+ */
+export interface AboutPage {
+  id: string;
+  headerEyebrow?: string | null;
+  headerTitle: string;
+  headerSubtitle?: string | null;
+  profileTitle?: string | null;
+  profileNarrative: string;
+  profilePhoto?: (string | null) | Media;
+  profilePhotoAlt?: string | null;
+  villageFacts?:
+    | {
+        label: string;
+        value: string;
+        id?: string | null;
+      }[]
+    | null;
+  historyTitle?: string | null;
+  historyNarrative?: string | null;
+  historyPhoto?: (string | null) | Media;
+  historyPhotoAlt?: string | null;
+  potentials?:
+    | {
+        title: string;
+        description: string;
+        photo?: (string | null) | Media;
+        photoAlt: string;
+        id?: string | null;
+      }[]
+    | null;
+  galleryTeaser?:
+    | {
+        photo?: (string | null) | Media;
+        caption: string;
+        alt: string;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-footer".
+ */
+export interface SiteFooter {
+  id: string;
+  programDescription: string;
+  address: string;
+  phone: string;
+  email: string;
+  operationalHours: string;
+  copyrightText?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "settings_select".
  */
 export interface SettingsSelect<T extends boolean = true> {
   icon?: T;
   logo?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home-page_select".
+ */
+export interface HomePageSelect<T extends boolean = true> {
+  hero?:
+    | T
+    | {
+        eyebrow?: T;
+        narrativeLead?: T;
+        scrollCueLabel?: T;
+        heroPhotos?:
+          | T
+          | {
+              image?: T;
+              caption?: T;
+              alt?: T;
+              id?: T;
+            };
+      };
+  bridge?:
+    | T
+    | {
+        eyebrow?: T;
+        headline?: T;
+        storyParagraphs?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        photos?:
+          | T
+          | {
+              image?: T;
+              caption?: T;
+              alt?: T;
+              id?: T;
+            };
+      };
+  journeyIntro?:
+    | T
+    | {
+        eyebrow?: T;
+        headline?: T;
+        climaxEyebrow?: T;
+        ctaLabel?: T;
+        ctaHref?: T;
+      };
+  taglineQuote?:
+    | T
+    | {
+        eyebrow?: T;
+        quote?: T;
+        reflectionNote?: T;
+      };
+  nextChapter?:
+    | T
+    | {
+        chapterLabel?: T;
+        title?: T;
+        description?: T;
+        ctaLabel?: T;
+        href?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about-page_select".
+ */
+export interface AboutPageSelect<T extends boolean = true> {
+  headerEyebrow?: T;
+  headerTitle?: T;
+  headerSubtitle?: T;
+  profileTitle?: T;
+  profileNarrative?: T;
+  profilePhoto?: T;
+  profilePhotoAlt?: T;
+  villageFacts?:
+    | T
+    | {
+        label?: T;
+        value?: T;
+        id?: T;
+      };
+  historyTitle?: T;
+  historyNarrative?: T;
+  historyPhoto?: T;
+  historyPhotoAlt?: T;
+  potentials?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        photo?: T;
+        photoAlt?: T;
+        id?: T;
+      };
+  galleryTeaser?:
+    | T
+    | {
+        photo?: T;
+        caption?: T;
+        alt?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-footer_select".
+ */
+export interface SiteFooterSelect<T extends boolean = true> {
+  programDescription?: T;
+  address?: T;
+  phone?: T;
+  email?: T;
+  operationalHours?: T;
+  copyrightText?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

@@ -1,4 +1,7 @@
 import { Settings } from './globals/config'
+import { HomePage } from './globals/HomePage'
+import { AboutPage } from './globals/AboutPage'
+import { SiteFooter } from './globals/SiteFooter'
 import { mongooseAdapter } from '@payloadcms/db-mongodb'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { s3Storage } from '@payloadcms/storage-s3'
@@ -9,8 +12,8 @@ import sharp from 'sharp'
 
 import { Users } from './collections/Users'
 import { Media } from './collections/Media'
-import { Pages } from './collections/Pages'
-import { Blogs } from './collections/Blogs'
+import { Activities } from './collections/Activities'
+import { Documentation } from './collections/Documentation'
 import { NavbarLiquid } from './collections/components/global/NavbarLiquid'
 import { FooterGlobal } from './collections/components/global/FooterGlobal'
 
@@ -56,15 +59,15 @@ export default buildConfig({
     },
     livePreview: {
       url: 'http://localhost:3000',
-      collections: ['pages'],
+      collections: ['activities'],
     },
     user: Users.slug,
     importMap: {
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Media, Pages, Blogs, NavbarLiquid, FooterGlobal],
-  globals: [Settings],
+  collections: [Users, Media, Activities, Documentation, NavbarLiquid, FooterGlobal],
+  globals: [Settings, HomePage, AboutPage, SiteFooter],
 
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',

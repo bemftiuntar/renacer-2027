@@ -1,6 +1,11 @@
 import React from 'react'
 import type { Metadata } from 'next'
 import localFont from 'next/font/local'
+import Navbar from '@/components/layout/Navbar'
+import Footer from '@/components/layout/Footer'
+import MotionProvider from '@/components/motion/MotionProvider'
+import { getSiteFooterData } from '@/lib/renacerData'
+import './frontend.css'
 
 const cinzelDecorative = localFont({
   src: [
@@ -14,13 +19,8 @@ const cinzelDecorative = localFont({
       weight: '700',
       style: 'normal',
     },
-    {
-      path: '../../../fonts/cinzel/CinzelDecorative-Black.otf',
-      weight: '900',
-      style: 'normal',
-    },
   ],
-  variable: '--font-display',
+  variable: '--font-cinzel-decorative',
   display: 'swap',
   fallback: ['Cinzel', 'Cormorant Garamond', 'Georgia', 'serif'],
 })
@@ -48,7 +48,7 @@ const montserrat = localFont({
       style: 'normal',
     },
   ],
-  variable: '--font-sans',
+  variable: '--font-montserrat',
   display: 'swap',
   fallback: ['system-ui', '-apple-system', 'sans-serif'],
 })
@@ -56,15 +56,22 @@ const montserrat = localFont({
 export const metadata: Metadata = {
   title: 'Renacer — Desa Binaan FTI Untar 2027',
   description:
-    'Beyond The Tide, Shaping Sustainable Change. Situs resmi program pengabdian mahasiswa FTI Universitas Tarumanagara 2027 di Desa Binuang Kampung Cereme — saat ini dalam tahap pengembangan.',
+    'Beyond The Tide, Shaping Sustainable Change. Kisah pengabdian mahasiswa Fakultas Teknologi Informasi Universitas Tarumanagara 2027 bersama warga Desa Binuang Kampung Cereme.',
 }
 
 export default async function RootLayout(props: { children: React.ReactNode }) {
   const { children } = props
+  const footerData = await getSiteFooterData()
 
   return (
     <html lang="id" className={`${cinzelDecorative.variable} ${montserrat.variable}`}>
-      <body>{children}</body>
+      <body className="flex min-h-screen flex-col bg-[#153B2D] text-[#153B2D] antialiased">
+        <MotionProvider>
+          <Navbar />
+          <main className="flex-1">{children}</main>
+          <Footer data={footerData} />
+        </MotionProvider>
+      </body>
     </html>
   )
 }
