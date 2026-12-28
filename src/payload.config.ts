@@ -1,4 +1,7 @@
 import { Settings } from './globals/config'
+import { HomePage } from './globals/HomePage'
+import { AboutPage } from './globals/AboutPage'
+import { SiteFooter } from './globals/SiteFooter'
 import { mongooseAdapter } from '@payloadcms/db-mongodb'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { s3Storage } from '@payloadcms/storage-s3'
@@ -9,8 +12,10 @@ import sharp from 'sharp'
 
 import { Users } from './collections/Users'
 import { Media } from './collections/Media'
-import { Pages } from './collections/Pages'
-import { Blogs } from './collections/Blogs'
+import { MediaKegiatan } from './collections/MediaKegiatan'
+import { MediaDokumentasi } from './collections/MediaDokumentasi'
+import { Activities } from './collections/Activities'
+import { Documentation } from './collections/Documentation'
 import { NavbarLiquid } from './collections/components/global/NavbarLiquid'
 import { FooterGlobal } from './collections/components/global/FooterGlobal'
 
@@ -23,6 +28,28 @@ const openGraphUrl = 'http://localhost:3000/api/media/file/Logo-light-text-1.png
 const mediaStorageMode = (process.env.MEDIA_STORAGE || 'local').toLowerCase()
 const isCloudflareStorage = mediaStorageMode === 'cloudflare' || mediaStorageMode === 'r2'
 const r2PublicUrl = process.env.R2_PUBLIC_URL?.replace(/\/$/, '')
+
+const buildS3CollectionOption = (prefix?: string) => ({
+  ...(prefix ? { prefix } : {}),
+  ...(r2PublicUrl
+    ? {
+        disablePayloadAccessControl: true as const,
+        generateFileURL: ({
+          filename: fileName,
+          prefix: docPrefix,
+        }: {
+          filename: string
+          prefix?: string
+        }) => {
+          const activePrefix = (docPrefix || prefix || '').replace(/^\/|\/$/g, '')
+          const encodedName = encodeURIComponent(fileName)
+          return activePrefix
+            ? `${r2PublicUrl}/${activePrefix}/${encodedName}`
+            : `${r2PublicUrl}/${encodedName}`
+        },
+      }
+    : {}),
+})
 
 export default buildConfig({
   admin: {
@@ -56,15 +83,24 @@ export default buildConfig({
     },
     livePreview: {
       url: 'http://localhost:3000',
-      collections: ['pages'],
+      collections: ['activities'],
     },
     user: Users.slug,
     importMap: {
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Media, Pages, Blogs, NavbarLiquid, FooterGlobal],
-  globals: [Settings],
+  collections: [
+    Users,
+    Media,
+    MediaKegiatan,
+    MediaDokumentasi,
+    Activities,
+    Documentation,
+    NavbarLiquid,
+    FooterGlobal,
+  ],
+  globals: [Settings, HomePage, AboutPage, SiteFooter],
 
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
@@ -80,12 +116,9 @@ export default buildConfig({
       ? [
           s3Storage({
             collections: {
-              media: r2PublicUrl
-                ? {
-                    disablePayloadAccessControl: true,
-                    generateFileURL: ({ filename }) => `${r2PublicUrl}/${filename}`,
-                  }
-                : true,
+              media: r2PublicUrl ? buildS3CollectionOption() : true,
+              'media-kegiatan': buildS3CollectionOption('kegiatan'),
+              'media-dokumentasi': buildS3CollectionOption('dokumentasi'),
             },
             bucket: process.env.R2_BUCKET || '',
             config: {

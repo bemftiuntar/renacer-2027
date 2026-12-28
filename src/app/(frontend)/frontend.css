@@ -1,0 +1,84 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+@theme inline {
+  /* Renacer Editorial Color Tokens */
+  --color-emerald-deep: #153b2d;
+  --color-surface-raised: #1b4636;
+  --color-surface-card: #215240;
+  --color-botanical: #356044;
+  --color-olive-leaf: #788746;
+  --color-olive-ink: #525e2d;
+  --color-gold-accent: #c5b947;
+  --color-gold-soft: #e9d477;
+  --color-cream-warm: #f2e9ce;
+  --color-cream-light: #f7f1df;
+  --color-pure-white: #ffffff;
+
+  /* Typography */
+  --font-display: var(--font-cinzel-decorative), "Cinzel Decorative", Georgia, serif;
+  --font-sans: var(--font-montserrat), "Montserrat", system-ui, -apple-system, sans-serif;
+
+  /* Easing */
+  --ease-tide: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: #153b2d;
+    color: #f2e9ce;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: #153b2d;
+    color: #f2e9ce;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  :focus-visible {
+    outline: 2px solid #c5b947;
+    outline-offset: 3px;
+  }
+}
+
+/* Apple-inspired continuous corner curvature (progressive enhancement) */
+.rn-squircle {
+  corner-shape: squircle;
+}
+
+/* Optically cropped container for square padded LOGO RENACER.png */
+.rn-logo-crop {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 2.8 / 1;
+}
+
+.rn-logo-crop-img {
+  position: absolute;
+  width: 118%;
+  height: auto;
+  max-width: none;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -51%);
+  display: block;
+  user-select: none;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
