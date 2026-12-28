@@ -48,9 +48,9 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 right-0 left-0 z-50 h-[72px] transition-[background-color,border-color,backdrop-filter] duration-300 ${
+      className={`fixed top-0 right-0 left-0 z-50 h-[72px] transition-[background-color,border-color,backdrop-filter] duration-200 ${
         isScrolled || isMobileOpen
-          ? 'border-b border-[#C5B947]/15 bg-[#153B2D]/90 backdrop-blur-md'
+          ? 'border-b border-[#F2E9CE]/10 bg-[#153B2D]/92 backdrop-blur-md'
           : 'border-b border-transparent bg-transparent'
       }`}
     >
@@ -58,7 +58,7 @@ export default function Navbar() {
         <Link
           href="/"
           aria-label="Renacer — Beranda"
-          className="inline-flex items-center rounded-sm py-1"
+          className="inline-flex items-center rounded-lg py-1"
         >
           <RenacerLogoMark size="nav" priority />
         </Link>
@@ -73,14 +73,14 @@ export default function Navbar() {
                   <Link
                     href={item.href}
                     aria-current={active ? 'page' : undefined}
-                    className={`group relative inline-block py-2 text-[14px] font-medium tracking-[0.04em] transition-colors duration-200 ${
-                      active ? 'text-[#E9D477]' : 'text-white/90 hover:text-[#E9D477]'
+                    className={`group relative inline-block py-2 text-sm font-medium transition-colors duration-150 ${
+                      active ? 'text-white' : 'text-[#F2E9CE]/80 hover:text-white'
                     }`}
                   >
                     <span>{item.label}</span>
                     <span
                       aria-hidden="true"
-                      className={`absolute bottom-0 left-0 h-[1.5px] w-full origin-left bg-[#C5B947] transition-transform duration-300 ease-out ${
+                      className={`absolute bottom-0 left-0 h-[1.5px] w-full origin-left bg-[#C5B947] transition-transform duration-200 ease-out ${
                         active ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
                       }`}
                     />
@@ -94,7 +94,7 @@ export default function Navbar() {
         {/* Mobile Hamburger Button */}
         <button
           type="button"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-[#F2E9CE]/20 text-white transition-colors duration-200 hover:border-[#C5B947]/50 hover:text-[#E9D477] md:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#F2E9CE]/16 text-[#F2E9CE] transition-colors duration-150 hover:border-[#F2E9CE]/35 hover:text-white md:hidden"
           aria-expanded={isMobileOpen}
           aria-controls="renacer-mobile-drawer"
           aria-label={isMobileOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
@@ -144,7 +144,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.25, ease: EASE_TIDE }}
-            className="border-b border-[#C5B947]/20 bg-[#153B2D]/95 px-4 pb-6 pt-3 backdrop-blur-md md:hidden"
+            className="border-b border-[#F2E9CE]/10 bg-[#153B2D]/96 px-4 pb-6 pt-3 backdrop-blur-md md:hidden"
           >
             <nav aria-label="Navigasi seluler">
               <ul className="divide-y divide-[#F2E9CE]/10">

@@ -83,7 +83,7 @@ export const Activities: CollectionConfig = {
       name: 'photo',
       label: 'Foto Kegiatan',
       type: 'upload',
-      relationTo: 'media',
+      relationTo: 'media-kegiatan',
       required: false,
     },
     {

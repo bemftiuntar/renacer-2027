@@ -124,7 +124,7 @@ export const FALLBACK_HOME_PAGE: HomePageData = {
     eyebrow: 'DESA BINUANG KAMPUNG CEREME • 2027',
     narrativeLead:
       'Di tepian Desa Binuang Kampung Cereme, ombak datang dan pergi—tetapi perubahan baik seharusnya tinggal.',
-    scrollCueLabel: 'Mulai Cerita',
+    scrollCueLabel: 'Mulai cerita',
     heroPhotos: [
       {
         id: 'hero-1',
@@ -172,7 +172,7 @@ export const FALLBACK_HOME_PAGE: HomePageData = {
     eyebrow: '02 / ENAM LANGKAH KOLABORASI',
     headline: 'Dari merawat pesisir di pagi hari, hingga merayakan kebersamaan di malam hari.',
     climaxEyebrow: 'SOROTAN UTAMA',
-    ctaLabel: 'Lihat Detail & Jadwal Seluruh Kegiatan',
+    ctaLabel: 'Lihat seluruh kegiatan',
     ctaHref: '/kegiatan',
   },
   taglineQuote: {

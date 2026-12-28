@@ -3,49 +3,19 @@ import { getPayload } from 'payload'
 import config from '../payload.config'
 import {
   FALLBACK_ABOUT_PAGE,
-  FALLBACK_ACTIVITIES,
   FALLBACK_DOCUMENTATION,
   FALLBACK_HOME_PAGE,
   FALLBACK_SITE_FOOTER,
 } from '../data/fallbackHomeData'
+import { seedActivities } from './activities'
 
 async function seed() {
   const payload = await getPayload({ config })
 
   console.log('Memulai proses seed data naratif Renacer 2027...')
 
-  // 1. Seed 6 kegiatan utama dalam urutan naratif (order 1..6)
-  for (const activity of FALLBACK_ACTIVITIES) {
-    const existing = await payload.find({
-      collection: 'activities',
-      where: { title: { equals: activity.title } },
-      limit: 1,
-    })
-
-    if (existing.docs.length > 0) {
-      console.log(`  [skip] Kegiatan "${activity.title}" sudah tersedia.`)
-      continue
-    }
-
-    await payload.create({
-      collection: 'activities',
-      data: {
-        title: activity.title,
-        category: activity.category,
-        narrativeHook: activity.narrativeHook,
-        status: activity.status,
-        date: activity.date,
-        location: activity.location,
-        targetAudience: activity.targetAudience,
-        shortDescription: activity.shortDescription,
-        fullDescription: activity.fullDescription,
-        isFeaturedOnHome: activity.isFeaturedOnHome,
-        isClimax: activity.isClimax,
-        order: activity.order,
-      },
-    })
-    console.log(`  [ok] Kegiatan #${activity.order} "${activity.title}" berhasil dibuat.`)
-  }
+  // 1. Seed 5 kegiatan utama (Kerja Bakti, Sosialisasi, Pengecekan Kesehatan, Peresmian Infrastruktur, Malam Festival)
+  await seedActivities(payload)
 
   // 2. Seed arsip dokumentasi
   for (const doc of FALLBACK_DOCUMENTATION) {

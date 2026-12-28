@@ -23,10 +23,17 @@ if (process.env.R2_PUBLIC_URL) {
 }
 
 const nextConfig: NextConfig = {
+  allowedDevOrigins: ['192.168.1.11'],
   images: {
     localPatterns: [
       {
         pathname: '/api/media/file/**',
+      },
+      {
+        pathname: '/api/media-kegiatan/file/**',
+      },
+      {
+        pathname: '/api/media-dokumentasi/file/**',
       },
       {
         pathname: '/assets/**',

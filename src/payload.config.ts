@@ -12,6 +12,8 @@ import sharp from 'sharp'
 
 import { Users } from './collections/Users'
 import { Media } from './collections/Media'
+import { MediaKegiatan } from './collections/MediaKegiatan'
+import { MediaDokumentasi } from './collections/MediaDokumentasi'
 import { Activities } from './collections/Activities'
 import { Documentation } from './collections/Documentation'
 import { NavbarLiquid } from './collections/components/global/NavbarLiquid'
@@ -26,6 +28,28 @@ const openGraphUrl = 'http://localhost:3000/api/media/file/Logo-light-text-1.png
 const mediaStorageMode = (process.env.MEDIA_STORAGE || 'local').toLowerCase()
 const isCloudflareStorage = mediaStorageMode === 'cloudflare' || mediaStorageMode === 'r2'
 const r2PublicUrl = process.env.R2_PUBLIC_URL?.replace(/\/$/, '')
+
+const buildS3CollectionOption = (prefix?: string) => ({
+  ...(prefix ? { prefix } : {}),
+  ...(r2PublicUrl
+    ? {
+        disablePayloadAccessControl: true as const,
+        generateFileURL: ({
+          filename: fileName,
+          prefix: docPrefix,
+        }: {
+          filename: string
+          prefix?: string
+        }) => {
+          const activePrefix = (docPrefix || prefix || '').replace(/^\/|\/$/g, '')
+          const encodedName = encodeURIComponent(fileName)
+          return activePrefix
+            ? `${r2PublicUrl}/${activePrefix}/${encodedName}`
+            : `${r2PublicUrl}/${encodedName}`
+        },
+      }
+    : {}),
+})
 
 export default buildConfig({
   admin: {
@@ -66,7 +90,16 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Media, Activities, Documentation, NavbarLiquid, FooterGlobal],
+  collections: [
+    Users,
+    Media,
+    MediaKegiatan,
+    MediaDokumentasi,
+    Activities,
+    Documentation,
+    NavbarLiquid,
+    FooterGlobal,
+  ],
   globals: [Settings, HomePage, AboutPage, SiteFooter],
 
   editor: lexicalEditor(),
@@ -83,12 +116,9 @@ export default buildConfig({
       ? [
           s3Storage({
             collections: {
-              media: r2PublicUrl
-                ? {
-                    disablePayloadAccessControl: true,
-                    generateFileURL: ({ filename }) => `${r2PublicUrl}/${filename}`,
-                  }
-                : true,
+              media: r2PublicUrl ? buildS3CollectionOption() : true,
+              'media-kegiatan': buildS3CollectionOption('kegiatan'),
+              'media-dokumentasi': buildS3CollectionOption('dokumentasi'),
             },
             bucket: process.env.R2_BUCKET || '',
             config: {

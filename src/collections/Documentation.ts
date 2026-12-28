@@ -18,7 +18,7 @@ export const Documentation: CollectionConfig = {
       name: 'photo',
       label: 'Foto Dokumentasi',
       type: 'upload',
-      relationTo: 'media',
+      relationTo: 'media-dokumentasi',
       required: false,
     },
     {

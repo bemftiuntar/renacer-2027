@@ -69,6 +69,8 @@ export interface Config {
   collections: {
     users: User;
     media: Media;
+    'media-kegiatan': MediaKegiatan;
+    'media-dokumentasi': MediaDokumentasi;
     activities: Activity;
     documentation: Documentation;
     'navbar-liquid': NavbarLiquid;
@@ -82,6 +84,8 @@ export interface Config {
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    'media-kegiatan': MediaKegiatanSelect<false> | MediaKegiatanSelect<true>;
+    'media-dokumentasi': MediaDokumentasiSelect<false> | MediaDokumentasiSelect<true>;
     activities: ActivitiesSelect<false> | ActivitiesSelect<true>;
     documentation: DocumentationSelect<false> | DocumentationSelect<true>;
     'navbar-liquid': NavbarLiquidSelect<false> | NavbarLiquidSelect<true>;
@@ -182,6 +186,44 @@ export interface Media {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media-kegiatan".
+ */
+export interface MediaKegiatan {
+  id: string;
+  alt: string;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media-dokumentasi".
+ */
+export interface MediaDokumentasi {
+  id: string;
+  alt: string;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "activities".
  */
 export interface Activity {
@@ -201,7 +243,7 @@ export interface Activity {
   targetAudience: string;
   shortDescription: string;
   fullDescription: string;
-  photo?: (string | null) | Media;
+  photo?: (string | null) | MediaKegiatan;
   isFeaturedOnHome?: boolean | null;
   isClimax?: boolean | null;
   order?: number | null;
@@ -214,7 +256,7 @@ export interface Activity {
  */
 export interface Documentation {
   id: string;
-  photo?: (string | null) | Media;
+  photo?: (string | null) | MediaDokumentasi;
   caption: string;
   activity?: (string | null) | Activity;
   /**
@@ -294,6 +336,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'media';
         value: string | Media;
+      } | null)
+    | ({
+        relationTo: 'media-kegiatan';
+        value: string | MediaKegiatan;
+      } | null)
+    | ({
+        relationTo: 'media-dokumentasi';
+        value: string | MediaDokumentasi;
       } | null)
     | ({
         relationTo: 'activities';
@@ -381,6 +431,42 @@ export interface UsersSelect<T extends boolean = true> {
  * via the `definition` "media_select".
  */
 export interface MediaSelect<T extends boolean = true> {
+  alt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media-kegiatan_select".
+ */
+export interface MediaKegiatanSelect<T extends boolean = true> {
+  alt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media-dokumentasi_select".
+ */
+export interface MediaDokumentasiSelect<T extends boolean = true> {
   alt?: T;
   updatedAt?: T;
   createdAt?: T;
